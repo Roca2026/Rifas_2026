@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Talonarios de Rifas</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fafafa;
+    }
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="app-frame" allow="camera; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <script>
+    const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbySCXDcIwHmm8d8aRxl9mMnfewjyo0WVV3s4YeBfPmoikdopK5WfjRD81M2Zf3eJl-RbQ/exec
+";
+    const limpia = URL_WEB_APP.trim();
+    const query = window.location.search || "";
+    const frame = document.getElementById("app-frame");
+    if (limpia.startsWith("https://script.google.com/")) {
+      frame.src = query ? `${limpia}${query}` : limpia;
+    } else {
+      document.body.innerHTML = "<p style='font-family:sans-serif;padding:16px;'>Configura URL_WEB_APP con tu enlace /exec de Apps Script.</p>";
+    }
+  </script>
+</body>
+</html>
